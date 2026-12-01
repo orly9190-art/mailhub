@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MailHub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="panel">
+      <div class="brand">MailHub</div>
+      <button class="nav" id="navDash">Dashboard</button>
+      <div class="panel-head">
+        <span>Akun</span>
+        <button class="btn-add" id="addBtn">+ Tambah</button>
+      </div>
+      <ul id="accounts" class="accounts"></ul>
+    </aside>
+    <main class="main" id="main"></main>
+  </div>
+
+  <!-- Tambah akun -->
+  <dialog id="dlg">
+    <form id="addForm" method="dialog" autocomplete="off">
+      <h2>Tambah akun email</h2>
+      <label>Link webmail
+        <input name="webmailUrl" placeholder="https://webmail.domainanda.com" required>
+      </label>
+      <label>Alamat email
+        <input name="email" type="email" placeholder="nama@domainanda.com" required>
+      </label>
+      <label>Password
+        <input name="password" type="password" required>
+      </label>
+      <details>
+        <summary>Pengaturan server (opsional)</summary>
+        <label>Username (bila berbeda dari alamat email)
+          <input name="username">
+        </label>
+        <label>IMAP host
+          <input name="imapHost" placeholder="Kosongkan untuk deteksi otomatis">
+        </label>
+        <div class="two">
+          <label>IMAP port <input name="imapPort" type="number" placeholder="993"></label>
+          <label>SMTP port <input name="smtpPort" type="number" placeholder="465"></label>
+        </div>
+        <label>SMTP host
+          <input name="smtpHost" placeholder="Kosongkan = sama dengan IMAP host">
+        </label>
+      </details>
+      <p class="form-error" id="formError" role="alert"></p>
+      <div class="actions">
+        <button type="button" class="ghost" id="cancelBtn">Batal</button>
+        <button type="submit" class="primary" id="saveBtn">Hubungkan akun</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Compose -->
+  <dialog id="composeDlg" class="wide">
+    <form id="composeForm" method="dialog" autocomplete="off">
+      <h2>Tulis email</h2>
+      <div class="from-line" id="cFrom"></div>
+      <label>Kepada
+        <input id="cTo" list="contactList" placeholder="penerima@contoh.com, pisahkan dengan koma">
+      </label>
+      <button type="button" class="linkbtn" id="ccToggle">Tambah Cc / Bcc</button>
+      <div id="ccRows" hidden>
+        <label>Cc <input id="cCc" list="contactList"></label>
+        <label>Bcc <input id="cBcc" list="contactList"></label>
+      </div>
+      <label>Subjek
+        <input id="cSubject">
+      </label>
+      <label>Isi pesan
+        <textarea id="cBody" rows="12"></textarea>
+      </label>
+      <div class="attach-row">
+        <label class="small filebtn">Lampirkan file
+          <input type="file" id="cFiles" multiple hidden>
+        </label>
+        <ul id="cAtt" class="att-list"></ul>
+      </div>
+      <p class="form-error" id="cError" role="alert"></p>
+      <div class="actions">
+        <button type="button" class="ghost" id="cClose">Tutup</button>
+        <button type="button" class="ghost" id="cDraft">Simpan draf</button>
+        <button type="submit" class="primary" id="cSend">Kirim</button>
+      </div>
+    </form>
+  </dialog>
+  <datalist id="contactList"></datalist>
+
+  <!-- Kontak -->
+  <dialog id="contactDlg">
+    <form id="contactForm" method="dialog" autocomplete="off">
+      <h2 id="contactTitle">Kontak</h2>
+      <label>Nama <input id="kName"></label>
+      <label>Email <input id="kEmail" type="email"></label>
+      <label>Telepon <input id="kPhone"></label>
+      <label>Catatan <input id="kNote"></label>
+      <p class="form-error" id="kError" role="alert"></p>
+      <div class="actions">
+        <button type="button" class="ghost" id="kCancel">Batal</button>
+        <button type="submit" class="primary">Simpan</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Acara kalender -->
+  <dialog id="eventDlg">
+    <form id="eventForm" method="dialog" autocomplete="off">
+      <h2>Tambah acara</h2>
+      <label>Judul <input id="eTitle" required></label>
+      <div class="two">
+        <label>Tanggal <input id="eDate" type="date" required></label>
+        <label>Jam <input id="eTime" type="time"></label>
+      </div>
+      <label>Catatan <input id="eNote"></label>
+      <p class="form-error" id="eError" role="alert"></p>
+      <div class="actions">
+        <button type="button" class="ghost" id="eCancel">Batal</button>
+        <button type="submit" class="primary">Simpan</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
