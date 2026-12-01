@@ -1,0 +1,14 @@
+{
+  "name": "mailhub",
+  "version": "2.0.0",
+  "description": "Dashboard multi-akun email domain sendiri: inbox realtime, kirim email, kontak, kalender",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "express": "^4.18.0",
+    "imapflow": "^1.0.0",
+    "mailparser": "^3.6.0",
+    "nodemailer": "^6.9.0"
+  }
+}
